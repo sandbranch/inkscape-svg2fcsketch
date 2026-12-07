@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>svg2fcsketch: Inkscape drawings as FreeCAD sketches (Inkscape 1.x)</title>
+<meta name="description" content="Save an Inkscape drawing as FreeCAD Sketcher sketches (.FCStd), one per layer, in millimetres. A rewrite for Inkscape 1.x of Jürgen Weigert's svg2fcsketch. FreeCAD is not needed to export.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="svg2fcsketch: Inkscape drawings as FreeCAD sketches">
+<meta property="og:description" content="File > Save As > FreeCAD sketch (*.FCStd). One sketch per layer, lines, exact B-splines, arcs, circles and ellipses, with coincident constraints. A new version of Jürgen Weigert's 2018 extension.">
+<meta property="og:url" content="https://sandbranch.github.io/inkscape-svg2fcsketch/">
+<meta property="og:image" content="https://sandbranch.github.io/inkscape-svg2fcsketch/img/arcs-screenshot.png">
+<meta property="og:image:alt" content="Arcs drawn in Inkscape and the same arcs as a sketch in FreeCAD's Sketcher, from the original 2018 version">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ruler">
+  <nav aria-label="Links">
+    <a href="https://github.com/sandbranch/inkscape-svg2fcsketch">source</a>
+    <a href="https://github.com/sandbranch/inkscape-svg2fcsketch/issues">issues</a>
+    <a href="https://github.com/jnweiger/inkscape-svg2fcsketch">the 2018 original</a>
+  </nav>
+</div>
+
+<div class="wrap">
+
+<header class="top">
+  <p class="crumb">Inkscape 1.x output extension / LGPL-2.1-or-later / sandbranch</p>
+  <h1>svg2fcsketch</h1>
+  <p class="sub">Inkscape drawings as FreeCAD sketches</p>
+  <p class="lede">Save an Inkscape drawing as FreeCAD Sketcher sketches:
+  <b>File &gt; Save As... &gt; FreeCAD sketch (*.FCStd)</b>. One sketch per layer,
+  in millimetres, with the lower left corner of the page at the origin, ready to
+  pad, pocket or revolve in FreeCAD's Part Design.</p>
+  <p class="credit">svg2fcsketch is <b>Jürgen Weigert's</b> extension, written in 2018:
+  <a href="https://github.com/jnweiger/inkscape-svg2fcsketch">jnweiger/inkscape-svg2fcsketch</a>.
+  This is a new version of it for Inkscape 1.x and Python 3, kept by sandbranch.
+  The original ran inside FreeCAD's own Python and was written for Python 2 and
+  Inkscape 0.92, so it no longer runs. This one writes the <code>.FCStd</code> file
+  itself: <b>FreeCAD is not needed</b> to export, and it works in the Inkscape Flatpak.</p>
+</header>
+
+<div class="views" role="group" aria-label="The same drawing as an Inkscape page and as two sketches">
+  <figure class="view inkpage">
+    <div class="bar"><span>shapes.svg</span><span>120 x 80 mm</span></div>
+    <svg viewBox="-6 -4 132 90" role="img" aria-label="The test drawing shapes.svg: a rounded plate with a hole, a rotated slot, a skewed circle, a wave, a run of arcs and a mirrored shape">
+      <rect x="0" y="0" width="120" height="80" fill="#fff" stroke="#888" stroke-width="0.4"/>
+      <g class="ink">
+        <rect x="5" y="5" width="110" height="70" rx="6"/>
+        <circle cx="20" cy="20" r="4"/>
+        <g transform="rotate(25 60 40)"><ellipse cx="60" cy="40" rx="12" ry="5"/></g>
+        <g transform="matrix(1 0 0.4 1 0 0)"><circle cx="70" cy="62" r="5"/></g>
+        <path d="M 10,60 C 20,45 30,75 40,60 Q 50,50 55,62 L 55,70 H 10 Z"/>
+        <path d="M 80,15 A 8,8 0 0 1 96,15 A 8,8 0 1 0 104,25 L 104,30 A 10,5 30 0 1 90,32 Z"/>
+        <g transform="translate(200 0) scale(-1 1)"><path d="M 95,45 A 6,6 0 0 1 107,45 L 107,55 L 95,55 Z"/></g>
+      </g>
+    </svg>
+  </figure>
+  <div class="saveas" aria-hidden="true">Save As<span class="arrow"></span>*.FCStd</div>
+  <figure class="view sketchview">
+    <div class="bar"><span>Sketch "Plate" + Sketch "Curves"</span><span>mm</span></div>
+    <svg viewBox="-6 -4 132 90" role="img" aria-label="The same shapes drawn in sketch colours: white geometry, red points, the origin at the lower left corner of the page">
+      <g class="gridlines"><path d="M0 -4V86M10 -4V86M20 -4V86M30 -4V86M40 -4V86M50 -4V86M60 -4V86M70 -4V86M80 -4V86M90 -4V86M100 -4V86M110 -4V86M120 -4V86M-6 0H126M-6 10H126M-6 20H126M-6 30H126M-6 40H126M-6 50H126M-6 60H126M-6 70H126M-6 80H126"/></g>
+      <path class="axis-x" d="M0 80H126"/>
+      <path class="axis-y" d="M0 80V-4"/>
+      <g class="geo">
+        <rect x="5" y="5" width="110" height="70" rx="6"/>
+        <circle cx="20" cy="20" r="4"/>
+        <g transform="rotate(25 60 40)"><ellipse cx="60" cy="40" rx="12" ry="5"/></g>
+        <g transform="matrix(1 0 0.4 1 0 0)"><circle cx="70" cy="62" r="5"/></g>
+        <path d="M 10,60 C 20,45 30,75 40,60 Q 50,50 55,62 L 55,70 H 10 Z"/>
+        <path d="M 80,15 A 8,8 0 0 1 96,15 A 8,8 0 1 0 104,25 L 104,30 A 10,5 30 0 1 90,32 Z"/>
+        <g transform="translate(200 0) scale(-1 1)"><path d="M 95,45 A 6,6 0 0 1 107,45 L 107,55 L 95,55 Z"/></g>
+      </g>
+      <g class="pts">
+        <circle cx="11" cy="5" r="1"/><circle cx="109" cy="5" r="1"/><circle cx="115" cy="11" r="1"/><circle cx="115" cy="69" r="1"/>
+        <circle cx="109" cy="75" r="1"/><circle cx="11" cy="75" r="1"/><circle cx="5" cy="69" r="1"/><circle cx="5" cy="11" r="1"/>
+        <circle cx="20" cy="20" r="1"/><circle cx="60" cy="40" r="1"/><circle cx="94.8" cy="62" r="1"/>
+        <circle cx="10" cy="60" r="1"/><circle cx="40" cy="60" r="1"/><circle cx="55" cy="62" r="1"/><circle cx="55" cy="70" r="1"/><circle cx="10" cy="70" r="1"/>
+        <circle cx="80" cy="15" r="1"/><circle cx="96" cy="15" r="1"/><circle cx="104" cy="25" r="1"/><circle cx="104" cy="30" r="1"/><circle cx="90" cy="32" r="1"/>
+        <circle cx="105" cy="45" r="1"/><circle cx="93" cy="45" r="1"/><circle cx="93" cy="55" r="1"/><circle cx="105" cy="55" r="1"/>
+        <circle cx="0" cy="80" r="1.4"/>
+      </g>
+    </svg>
+  </figure>
+</div>
+<p class="views-cap">The repository's test drawing <code>tests/data/shapes.svg</code>, drawn twice
+on this page: left as on an Inkscape page, right in sketch colours with the end points
+and centres marked and the origin at the page's lower left corner. Its two layers,
+Plate and Curves, become two sketches. (Both are drawings made for this page from the
+SVG, not screenshots.)</p>
+
+<main>
+
+<section id="what">
+  <h2><span class="el">1-Geometry</span> What you get</h2>
+  <ul class="constraints">
+    <li><span class="c" title="line">
+      <svg viewBox="0 0 22 16" aria-hidden="true"><path d="M3 13L19 3" stroke="#fff" stroke-width="2"/></svg></span>
+      <span><b>Lines</b> stay lines; <b>cubic and quadratic Bezier curves</b> become exact
+      B-splines (a Bezier is a B-spline, so nothing is approximated).</span></li>
+    <li><span class="c" title="arc">
+      <svg viewBox="0 0 22 16" aria-hidden="true"><path d="M3 13A9 9 0 0 1 19 13" fill="none" stroke="#fff" stroke-width="2"/></svg></span>
+      <span><b>Circular arcs</b> become arcs; <b>circles and ellipses</b> stay circles and
+      ellipses, also when skewed or rotated (a skewed circle becomes the right ellipse).
+      Elliptical arcs become B-splines.</span></li>
+    <li><span class="c c-coin" title="coincident"></span>
+      <span>Segments that meet are joined by <b>coincident constraints</b>.</span></li>
+    <li><span class="c" title="horizontal and vertical">H V</span>
+      <span>Horizontal and vertical lines get <b>horizontal/vertical constraints</b>
+      (optional).</span></li>
+    <li><span class="c c-ok" title="solves">
+      <svg viewBox="0 0 22 16" aria-hidden="true"><path d="M4 8l5 5 9-10" fill="none" stroke="#fff" stroke-width="2.4"/></svg></span>
+      <span>The sketches <b>solve without moving anything</b>.</span></li>
+    <li><span class="c c-con" title="construction">
+      <svg viewBox="0 0 22 16" aria-hidden="true"><circle cx="11" cy="8" r="5" fill="none" stroke="#9fc0ff" stroke-width="2"/></svg></span>
+      <span>B-spline <b>control points</b> can be added as construction circles, aligned
+      like FreeCAD's "Show control points" (optional).</span></li>
+    <li><span class="c" title="units">mm</span>
+      <span>Every transform, the document's units and its viewBox are applied.</span></li>
+    <li><span class="c" title="ids">#id</span>
+      <span>Only some elements: list their ids in the dialog.</span></li>
+  </ul>
+  <p class="note">Text has to be converted to paths first (Path &gt; Object to Path). In
+  FreeCAD, recompute once after opening (<kbd>Ctrl+R</kbd>): the file holds the sketches'
+  geometry and constraints, and FreeCAD builds the shapes.</p>
+</section>
+
+<section id="original">
+  <h2><span class="el">2-Origin</span> The original, 2018</h2>
+  <p class="note">Jürgen Weigert started svg2fcsketch in March 2018 and had it saving
+  from Inkscape by that September. His screenshots, from the original repository, show
+  what it was for. They show the 2018 version with Inkscape 0.92 and FreeCAD of that
+  time, not this one.</p>
+  <div class="orig">
+    <figure class="shot">
+      <img src="img/arcs-screenshot.png" width="1558" height="860" loading="lazy"
+           alt="Inkscape with four arc and ellipse shapes, and FreeCAD's Sketcher showing the same shapes as sketch geometry with arcs, lines and an elliptical arc in the element list">
+      <figcaption>"This is how some inkscape arc objects are rendered in FreeCAD."
+      Screenshot: Jürgen Weigert, 2018.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="img/svg2fcsketch-star-thing.png" width="1170" height="675" loading="lazy"
+           alt="A curvy star path in Inkscape, and FreeCAD revolving the star sketch into a solid">
+      <figcaption>A star path from Inkscape, revolved in FreeCAD (German interface).
+      Screenshot: Jürgen Weigert, 2018.</figcaption>
+    </figure>
+  </div>
+  <div class="log" aria-label="Lines from the original's commit log">
+    <p class="h">from the 2018 commit log</p>
+    <p><span class="d">2018-03-13</span> Initial commit</p>
+    <p><span class="d">2018-03-25</span> screenshot of arcs. language changed to en.</p>
+    <p><span class="d">2018-09-06</span> Fully working sketch_spline.py added. Yeah.</p>
+    <p><span class="d">2018-09-07</span> ready for testing as a file save extension.</p>
+  </div>
+  <p class="note">The new version keeps the original's extension id
+  (<code>com.github.jnweiger.inkscape-svg2fcsketch</code>), its licence, and its twelve test
+  drawings, which the tests still convert and check.</p>
+</section>
+
+<section id="get">
+  <h2><span class="el">3-Install</span> Get it</h2>
+  <p class="status"><b>No release yet.</b> A packaged release is coming; until then,
+  install from the repository as below. It is plain Python, nothing to build.</p>
+  <div class="cols">
+    <div>
+      <h3>Requirements</h3>
+      <ul class="plain">
+        <li>Inkscape 1.x, native or the Flatpak. Checked with Inkscape 1.4.4 on Linux.
+          Inkscape brings the Python it needs.</li>
+        <li>FreeCAD only to open the result. Checked with FreeCAD 1.1.4.</li>
+      </ul>
+      <h3>Install</h3>
+<pre><code>git clone https://github.com/sandbranch/inkscape-svg2fcsketch
+cd inkscape-svg2fcsketch
+# symlinks into your Inkscape extensions folder
+dev/install.sh
+# to remove it again
+dev/install.sh --uninstall</code></pre>
+      <p class="note"><code>dev/install.sh</code> uses the Flatpak's folder
+      (<code>~/.var/app/org.inkscape.Inkscape/config/inkscape/extensions</code>) if the
+      Inkscape Flatpak is installed, else <code>~/.config/inkscape/extensions</code>;
+      set <code>INKSCAPE_EXTENSIONS_DIR</code> for another. Or copy
+      <code>svg2fcsketch.inx</code>, <code>svg2fcsketch.py</code> and <code>fcstd.py</code>
+      into your Inkscape extensions folder (Edit &gt; Preferences &gt; System: User
+      extensions). Restart Inkscape.</p>
+    </div>
+    <div>
+      <h3>Use</h3>
+      <p><b>File &gt; Save As...</b>, choose <b>FreeCAD sketch (*.FCStd)</b>. The dialog
+      offers one sketch per layer (or everything in one sketch), horizontal and vertical
+      constraints, B-spline control points, and a list of ids.</p>
+      <h3>From the command line</h3>
+<pre><code>inkscape drawing.svg \
+  --export-extension=\
+com.github.jnweiger.inkscape-svg2fcsketch \
+  --export-filename=drawing.FCStd</code></pre>
+    </div>
+  </div>
+</section>
+
+<section id="tests">
+  <h2><span class="el">4-Constraints</span> How it is checked</h2>
+  <p class="note" style="color:var(--ink)"><code>tests/run.py</code> converts every drawing in
+  <code>tests/data</code> (new test drawings and the original version's own), opens each
+  file in FreeCAD, and checks that:</p>
+  <ul class="plain">
+    <li>every sketch solves, solving moves nothing, and no constraint is malformed,
+      conflicting or redundant; the shapes are valid;</li>
+    <li>the sketch edges, as FreeCAD samples them, lie within 0.005 mm of the drawing's
+      shapes and the other way round (worst case so far 0.0049 mm), and on what Inkscape
+      itself renders (within 0.05 mm);</li>
+    <li>the same drawing in other units gives the same sketches.</li>
+  </ul>
+  <p class="note"><code>tests/test_units.py</code> needs neither Inkscape nor FreeCAD and
+  runs on GitHub Actions.</p>
+</section>
+
+<section id="credits">
+  <h2><span class="el">5-Credits</span> Credits and licence</h2>
+  <p><b>Jürgen Weigert</b> (<a href="https://github.com/jnweiger">github.com/jnweiger</a>)
+  wrote svg2fcsketch, up to its version 0.8 in 2018; the original lives at
+  <a href="https://github.com/jnweiger/inkscape-svg2fcsketch">jnweiger/inkscape-svg2fcsketch</a>.
+  He also made other Inkscape extensions for the workshop, such as
+  <a href="https://github.com/jnweiger/inkscape-gears-dev">gears-dev</a> and
+  <a href="https://github.com/jnweiger/inkscape-thunderlaser">inkscape-thunderlaser</a>.
+  The Inkscape 1.x rewrite here is by sandbranch; bugs in it are ours, not his.</p>
+  <p>Licence: LGPL-2.1-or-later, like the original; see
+  <a href="https://github.com/sandbranch/inkscape-svg2fcsketch/blob/master/LICENSE">LICENSE</a>.</p>
+</section>
+
+</main>
+
+<footer>
+  <p><a href="https://github.com/sandbranch/inkscape-svg2fcsketch">Source on GitHub</a>
+  <span class="sep">/</span> <a href="https://github.com/sandbranch/inkscape-svg2fcsketch/issues">Issues</a>
+  <span class="sep">/</span> <a href="https://github.com/sandbranch/inkscape-svg2fcsketch#readme">README</a>
+  <span class="sep">/</span> <a href="https://github.com/sandbranch">More from sandbranch</a></p>
+  <p>Screenshots in section 2 are Jürgen Weigert's, from the original repository.</p>
+</footer>
+
+</div>
+</body>
+</html>
